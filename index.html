@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>L'Agenzia – Il futuro è tuo</title>
-<link rel="icon" href="agenzia.png">
+<link rel="icon" href="agenzia-nobg.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Titillium+Web:wght@400;600;700&display=swap" rel="stylesheet">
@@ -61,6 +61,15 @@ nav a:hover{color:var(--white)}
 @keyframes run{to{transform:translateX(-50%)}}
 
 section{padding:90px 0}
+#acquisti{--tint:transparent;background-color:#131313;
+  background-image:linear-gradient(var(--tint),var(--tint)),
+   linear-gradient(27deg,#151515 5px,transparent 5px),linear-gradient(207deg,#151515 5px,transparent 5px),
+   linear-gradient(27deg,#222 5px,transparent 5px),linear-gradient(207deg,#222 5px,transparent 5px),
+   linear-gradient(90deg,#1b1b1b 10px,transparent 10px),
+   linear-gradient(#1d1d1d 25%,#1a1a1a 25%,#1a1a1a 50%,transparent 50%,transparent 75%,#242424 75%,#242424);
+  background-size:auto,20px 20px,20px 20px,20px 20px,20px 20px,20px 20px,20px 20px;
+  background-position:0 0,0 5px,10px 0,0 10px,10px 5px,0 0,0 0;
+  box-shadow:inset 0 20px 40px -20px rgba(0,0,0,.8),inset 0 -20px 40px -20px rgba(0,0,0,.8)}
 h2{font:400 clamp(30px,5vw,56px)/1.05 var(--d);font-style:italic;margin-bottom:14px;padding-left:20px;border-left:8px solid var(--blue)}
 .sub{color:var(--muted);max-width:58ch;margin-bottom:34px}
 .rv{opacity:0;transform:translateY(40px);transition:opacity .7s,transform .8s cubic-bezier(.2,.9,.2,1);pointer-events:none}
@@ -122,7 +131,7 @@ footer{padding:40px 0;border-top:3px solid var(--blue);color:var(--muted);font-s
 
 /* logo */
 .logo{display:flex;align-items:center;gap:12px}
-.logo .mark{height:44px;width:auto;display:block}
+.logo .mark{height:46px;width:auto;display:block;filter:drop-shadow(0 0 10px rgba(61,107,255,.45))}
 .hero-logo{display:block;height:clamp(76px,13vw,128px);width:auto;max-width:100%;margin-bottom:26px;filter:drop-shadow(0 0 28px rgba(61,107,255,.55));animation:logoin .7s cubic-bezier(.2,.9,.2,1) both}
 @keyframes logoin{from{opacity:0;transform:translateX(-40px)}}
 .foot-logo{display:block;height:54px;width:auto;margin:0 auto 16px;opacity:.9}
@@ -166,13 +175,25 @@ footer{padding:40px 0;border-top:3px solid var(--blue);color:var(--muted);font-s
 .cfgtxt{display:block;color:var(--muted);font-size:13px;line-height:1.4;margin-top:4px}
 .qty .mod{width:auto;border:0;text-decoration:underline;color:var(--white);font-size:13px}
 
-/* soldi non rintracciabili: stile rosso */
-body.red .card,body.red .cfg{--blue:#d3202b;--blue2:#ff4650;--deep:#4d0a11;--navy:#2b060b;--bg:#170305;--line:rgba(255,80,90,.32)}
+/* soldi non rintracciabili: stile rosso su tutto il sito */
+body.red{--bg:#170305;--navy:#2b060b;--deep:#4d0a11;--blue:#d3202b;--blue2:#ff4650;--muted:#d2c5c6;--line:rgba(255,80,90,.32);
+  background-color:#170305;
+  background-image:linear-gradient(135deg,rgba(255,255,255,.025) 25%,transparent 25%,transparent 50%,rgba(255,255,255,.025) 50%,rgba(255,255,255,.025) 75%,transparent 75%)}
+body.red header{background:rgba(23,3,5,.92)}
+body.red #acquisti{--tint:rgba(150,10,22,.34)}
+body.red .logo i,body.red .motto .blue,body.red .ct span,body.red .ct output{color:#fff}
+body.red .motto .blue{text-shadow:0 0 40px rgba(255,70,80,.7)}
+body.red .gauge svg{filter:drop-shadow(0 0 40px rgba(211,32,43,.5))}
+body.red .hero-logo,body.red .logo .mark{filter:drop-shadow(0 0 22px rgba(255,70,80,.5))}
+body.red #tach [fill="#050f38"]{fill:#2b060b}
+body.red #tach [stroke="#1f4fff"]{stroke:#d3202b}
+body.red #tach [fill="#1f4fff"]{fill:#d3202b}
+body.red #tach line[stroke="#3d6bff"]{stroke:#fff}
+body.red #tach text[fill="#3d6bff"],body.red #tach text[fill="#8e9fd0"]{fill:#fff}
 body.red .card.hot{box-shadow:0 0 50px rgba(211,32,43,.45)}
 body.red .card:hover{border-color:#ff4650}
 body.red .plate{border-color:#4d0a11}
 body.red .seg{background:#2b060b;border-color:rgba(255,80,90,.32)}
-body.red .seg button[aria-pressed=true]{background:#d3202b}
 body.red .add:hover,body.red .add.done{background:var(--white);color:#4d0a11}
 body.red .drawer{border-left-color:#d3202b}
 @media(max-width:480px){.cols{grid-template-columns:repeat(5,1fr)}.cfg-h h2{font-size:22px}}
@@ -180,7 +201,7 @@ body.red .drawer{border-left-color:#d3202b}
 </head>
 <body>
 <header><div class="wrap">
-  <a class="logo" href="#top"><img class="mark" src="agenzia.png" alt="" onerror="this.remove()"><span>L'<i>AGENZIA</i></span></a>
+  <a class="logo" href="#top"><img class="mark" src="agenzia-nobg.png" alt="" onerror="this.remove()"><span>L'<i>AGENZIA</i></span></a>
   <nav><a href="#acquisti">Acquisti</a>
   <button class="cart-btn" id="openCart" aria-label="Apri il carrello">Carrello <b id="count">0</b></button></nav>
 </div></header>
@@ -190,7 +211,7 @@ body.red .drawer{border-left-color:#d3202b}
     <div class="speed" id="speed" aria-hidden="true"></div>
     <div class="wrap">
       <div>
-        <img class="hero-logo" src="agenzia.png" alt="L'Agenzia" onerror="this.remove()">
+        <img class="hero-logo" src="agenzia-nobg.png" alt="L'Agenzia" onerror="this.remove()">
         <h1 class="motto" id="title" aria-label="Il futuro è tuo."><span class="w">Il futuro</span><br><span class="w blue">è tuo.</span></h1>
         <p>NOS 3.0, Antilag 2.0 e Launch Control 2.0. Più risposta, più controllo, più potenza.</p>
         <a class="btn" href="#acquisti">Vai agli acquisti</a>
@@ -222,7 +243,7 @@ body.red .drawer{border-left-color:#d3202b}
     <div class="grid" id="grid"></div>
   </div></section>
 </main>
-<footer><img class="foot-logo" src="agenzia.png" alt="" onerror="this.remove()">L'Agenzia · Il futuro è tuo. Sito di fantasia per roleplay su FiveM: nessun pagamento reale.</footer>
+<footer><img class="foot-logo" src="agenzia-nobg.png" alt="" onerror="this.remove()">L'Agenzia · Il futuro è tuo. Progettato per Lemon City RP V12.</footer>
 
 <dialog class="cfg" id="cfg" aria-labelledby="cfgT">
   <div class="cfg-h">
@@ -239,7 +260,7 @@ body.red .drawer{border-left-color:#d3202b}
     <div class="ct"><div><span>03</span>Colore fiamma</div><output id="colN"></output></div>
     <div class="cols" id="cols" role="radiogroup" aria-label="Colore fiamma"></div>
     <div class="ct"><div><span>04</span><label for="rF">Fiamma</label></div><output id="fV"></output></div>
-    <div class="meter"><div class="bl" id="fB" aria-hidden="true"></div><input id="rF" type="range" min="0.5" max="4" step="0.1"></div>
+    <div class="meter"><div class="bl" id="fB" aria-hidden="true"></div><input id="rF" type="range" min="0.5" max="3.6" step="0.1"></div>
     <div class="ct"><div><span>05</span><label for="rP">Scoppiettio</label></div><output id="pV"></output></div>
     <div class="meter"><div class="bl" id="pB" aria-hidden="true"></div><input id="rP" type="range" min="0" max="100" step="5"></div>
   </div>
@@ -293,17 +314,28 @@ $('#mq').innerHTML=Array(2).fill(['IL FUTURO È TUO','NOS 3.0','ANTILAG 2.0','LA
 /* linee di velocità */
 $('#speed').innerHTML=Array.from({length:14},()=>`<i style="top:${Math.random()*100}%;animation-duration:${.8+Math.random()*1.6}s;animation-delay:${-Math.random()*2}s;width:${15+Math.random()*25}%"></i>`).join('');
 
-/* contagiri: tacche + sali di giri in loop */
+/* contagiri: si attiva solo con il cursore sopra */
 (function(){
   let h='';
   for(let i=0;i<=9;i++){const a=(-135+i*30)*Math.PI/180,x1=200+Math.sin(a)*165,y1=200-Math.cos(a)*165,x2=200+Math.sin(a)*140,y2=200-Math.cos(a)*140,xt=200+Math.sin(a)*118,yt=200-Math.cos(a)*118;
     h+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${i>=8?'#3d6bff':'#f2f5ff'}" stroke-width="${i>=8?6:4}"/><text x="${xt}" y="${yt+6}" text-anchor="middle" fill="${i>=8?'#3d6bff':'#f2f5ff'}" font-family="Russo One,Arial Black,sans-serif" font-size="20">${i}</text>`}
   $('#ticks').innerHTML=h;
-  const n=$('#needle'),r=$('#rpm');let t0=performance.now();
-  if(RM){n.style.transform='rotate(75deg)';r.textContent='7.5';return}
-  (function f(t){const k=((t-t0)/1000)%5;let v;
-    if(k<2.2)v=1-Math.pow(1-k/2.2,3);else if(k<2.5)v=1-Math.sin((k-2.2)*25)*.02;else if(k<3.2)v=1-(k-2.5)/.7*.78;else v=.22;
-    const rpm=Math.max(.8,v*8.6);n.style.transform=`rotate(${-135+rpm/9*270}deg)`;r.textContent=rpm.toFixed(1);requestAnimationFrame(f)})(t0);
+  const n=$('#needle'),r=$('#rpm'),g=document.querySelector('.gauge'),REST=.8;
+  let cur=REST,hover=false,run=false,t0=0;
+  const draw=v=>{cur=v;n.style.transform=`rotate(${-135+v/9*270}deg)`;r.textContent=v.toFixed(1)};
+  draw(REST);
+  function frame(t){
+    if(hover){
+      const k=((t-t0)/1000)%5;let v;
+      if(k<2.2)v=1-Math.pow(1-k/2.2,3);else if(k<2.5)v=1-Math.sin((k-2.2)*25)*.02;else if(k<3.2)v=1-(k-2.5)/.7*.78;else v=.22;
+      draw(Math.max(REST,v*8.6));requestAnimationFrame(frame);
+    }else if(Math.abs(cur-REST)>.03){draw(cur+(REST-cur)*.14);requestAnimationFrame(frame)}
+    else{draw(REST);run=false}
+  }
+  const go=()=>{if(!run){run=true;requestAnimationFrame(frame)}};
+  g.addEventListener('pointerenter',()=>{hover=true;t0=performance.now();if(RM){draw(7.5);return}go()});
+  g.addEventListener('pointerleave',()=>{hover=false;if(RM){draw(REST);return}go()});
+  g.addEventListener('pointercancel',()=>{hover=false;go()});
 })();
 
 /* negozio */
@@ -366,12 +398,12 @@ function sync(){
   $('#colN').textContent=COLS[st.c][0];
   $('#fV').textContent=st.f.toFixed(1)+'×';$('#pV').textContent=st.p+'%';
   $('#rF').value=st.f;$('#rP').value=st.p;
-  blocks($('#fB'),Math.round((st.f-.5)/3.5*19)+1);
+  blocks($('#fB'),Math.round((st.f-.5)/3.1*19)+1);
   blocks($('#pB'),Math.round(st.p/100*20));
 }
 function openCfg(k,id){
   editK=k;editId=id;lastBtn=document.activeElement;
-  const l=k&&cart.find(x=>x.k===k);st=l?{...l.cfg}:defCfg();
+  const l=k&&cart.find(x=>x.k===k);st=l?{...l.cfg}:defCfg();st.f=Math.min(3.6,Math.max(.5,+st.f||2.4));
   const p=P.find(x=>x.id===id);
   $('#cfgT').textContent='Configura il tuo '+(id==='bd'?'Antilag 2.0 (Bundle)':'Antilag 2.0');
   $('#cfgOk').textContent=k?'Salva modifiche':'Aggiungi al carrello';
