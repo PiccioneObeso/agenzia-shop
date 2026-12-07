@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L'Agenzia – Il futuro è tuo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Titillium+Web:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#030a24; --navy:#071650; --deep:#0b1f6e; --blue:#1f4fff; --blue2:#3d6bff;
+  --white:#f2f5ff; --muted:#8e9fd0; --line:rgba(80,110,255,.28); --flame:#ff7a1a;
+  --d:'Russo One','Arial Black',sans-serif; --b:'Titillium Web','Segoe UI',Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--white);font:400 17px/1.55 var(--b);overflow-x:hidden;
+  background-image:
+   linear-gradient(135deg,rgba(255,255,255,.025) 25%,transparent 25%,transparent 50%,rgba(255,255,255,.025) 50%,rgba(255,255,255,.025) 75%,transparent 75%);
+  background-size:8px 8px}
+:focus-visible{outline:2px solid var(--white);outline-offset:3px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+button{font-family:inherit}
+
+header{position:fixed;top:0;left:0;right:0;z-index:20;background:rgba(3,10,36,.92);backdrop-filter:blur(8px);border-bottom:3px solid var(--blue)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;height:68px}
+.logo{font:400 24px var(--d);text-decoration:none;color:var(--white);font-style:italic;letter-spacing:.02em}
+.logo i{color:var(--blue2)}
+nav{display:flex;gap:26px;align-items:center}
+nav a{color:var(--muted);text-decoration:none;font-weight:600}
+nav a:hover{color:var(--white)}
+.cart-btn{border:0;background:var(--blue);color:#fff;padding:10px 18px;font:700 15px var(--b);cursor:pointer;display:flex;gap:10px;align-items:center;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}
+.cart-btn b{background:#fff;color:var(--deep);border-radius:20px;min-width:22px;height:22px;display:grid;place-items:center;font-size:12px;padding:0 6px}
+.cart-btn.bump{animation:bump .5s}
+@keyframes bump{40%{transform:scale(1.15) skewX(-8deg)}}
+
+/* hero */
+.hero{position:relative;min-height:100vh;padding:110px 0 70px;display:flex;align-items:center;overflow:hidden;background:linear-gradient(115deg,var(--bg) 30%,var(--navy) 100%)}
+.hero::before{content:"";position:absolute;top:-10%;right:18%;width:90px;height:130%;background:var(--blue);transform:skewX(-22deg);opacity:.9}
+.hero::after{content:"";position:absolute;top:-10%;right:11%;width:34px;height:130%;background:var(--white);transform:skewX(-22deg);opacity:.9}
+.speed{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.speed i{position:absolute;height:2px;background:linear-gradient(90deg,transparent,var(--blue2));left:-30%;width:30%;animation:zoom linear infinite;opacity:.7}
+@keyframes zoom{to{left:120%}}
+.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}
+.motto{font:400 clamp(48px,8.4vw,112px)/.95 var(--d);font-style:italic;text-transform:none;letter-spacing:-.01em}
+.motto .l{display:inline-block;opacity:0;transform:translateX(-80px) skewX(-25deg);animation:launch .6s cubic-bezier(.2,.9,.2,1) forwards}
+.motto .blue{color:var(--blue2);text-shadow:0 0 40px rgba(31,79,255,.7)}
+@keyframes launch{to{opacity:1;transform:skewX(-8deg)}}
+.hero p{max-width:44ch;color:var(--muted);font-size:19px;margin:24px 0 30px}
+.btn{display:inline-block;background:var(--blue);color:#fff;border:0;padding:15px 32px;font:700 17px var(--b);cursor:pointer;text-decoration:none;clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%);transition:background .2s,transform .2s}
+.btn:hover{background:var(--blue2);transform:translateX(4px)}
+.btn.ghost{background:none;box-shadow:inset 0 0 0 2px var(--blue);clip-path:none;margin-left:12px}
+.gauge{width:100%;max-width:420px;justify-self:center}
+.gauge svg{width:100%;display:block;filter:drop-shadow(0 0 40px rgba(31,79,255,.5))}
+
+.flag{height:26px;background:repeating-conic-gradient(var(--white) 0 25%,var(--bg) 0 50%) 0 0/26px 26px}
+.marquee{overflow:hidden;background:var(--blue);padding:14px 0}
+.marquee div{display:flex;gap:50px;width:max-content;font:400 22px var(--d);font-style:italic;animation:run 26s linear infinite;white-space:nowrap}
+@keyframes run{to{transform:translateX(-50%)}}
+
+section{padding:90px 0}
+h2{font:400 clamp(30px,5vw,56px)/1.05 var(--d);font-style:italic;margin-bottom:14px;padding-left:20px;border-left:8px solid var(--blue)}
+.sub{color:var(--muted);max-width:58ch;margin-bottom:34px}
+.rv{opacity:0;transform:translateY(40px);transition:opacity .7s,transform .8s cubic-bezier(.2,.9,.2,1);pointer-events:none}
+.rv.in{opacity:1;transform:none;pointer-events:auto}
+
+/* nos */
+.demo{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+.feat{list-style:none;padding:0;margin-top:18px}
+.feat li{padding:12px 0 12px 38px;border-top:1px solid var(--line);position:relative}
+.feat li::before{content:"";position:absolute;left:4px;top:17px;width:18px;height:14px;background:var(--blue);transform:skewX(-22deg)}
+.dash{background:linear-gradient(160deg,var(--deep),var(--navy));border:1px solid var(--line);border-top:5px solid var(--blue);padding:30px;text-align:center}
+.dash .big{font:400 70px var(--d);font-style:italic;color:#fff}
+.lvl{height:20px;background:var(--bg);border:1px solid var(--line);margin:12px 0 8px;transform:skewX(-22deg);overflow:hidden}
+.lvl i{display:block;height:100%;background:repeating-linear-gradient(90deg,var(--blue) 0 14px,var(--blue2) 14px 18px);transform-origin:left}
+.dash small{color:var(--muted)}
+.fire{display:block;width:100%;font:400 19px var(--d);padding:22px;border:2px solid var(--flame);background:rgba(255,122,26,.1);color:#fff;cursor:pointer;margin-top:18px;user-select:none;touch-action:manipulation}
+.fire.on{background:var(--flame);color:#1d0a00;box-shadow:0 0 50px var(--flame)}
+.dash.shake{animation:shake .08s infinite}
+@keyframes shake{25%{transform:translate(3px,-2px)}75%{transform:translate(-3px,2px)}}
+#flash{position:fixed;inset:0;background:radial-gradient(circle at 50% 70%,#ffb36b,var(--flame) 30%,transparent 70%);opacity:0;pointer-events:none;z-index:15}
+
+/* shop */
+.seg{display:inline-flex;background:var(--navy);border:1px solid var(--line);margin-bottom:34px}
+.seg button{border:0;background:none;color:var(--muted);font:700 15px var(--b);padding:12px 22px;cursor:pointer;transition:.2s}
+.seg button[aria-pressed=true]{background:var(--blue);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:24px}
+.card{position:relative;background:linear-gradient(170deg,var(--deep),var(--navy) 60%,var(--bg));border:1px solid var(--line);padding:28px 24px 24px;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.card::before{content:"";position:absolute;left:0;top:0;height:6px;width:100%;background:repeating-linear-gradient(115deg,var(--blue) 0 18px,var(--white) 18px 24px)}
+.card:hover{transform:translateY(-8px);border-color:var(--blue2)}
+.card.hot{border-color:var(--blue2);box-shadow:0 0 50px rgba(31,79,255,.4)}
+.badge{align-self:flex-start;font:700 13px var(--b);background:var(--white);color:var(--deep);padding:3px 14px 3px 10px;margin:8px 0 14px;clip-path:polygon(0 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+.card h3{font:400 26px/1.1 var(--d);font-style:italic}
+.card p{color:var(--muted);font-size:15px;margin:12px 0}
+.card ul{list-style:none;padding:0;font-size:15px;margin-bottom:20px}
+.card li{padding:6px 0 6px 20px;border-top:1px solid var(--line);position:relative}
+.card li::before{content:"";position:absolute;left:0;top:13px;width:10px;height:8px;background:var(--blue2);transform:skewX(-22deg)}
+.buy{margin-top:auto}
+.plate{display:flex;align-items:stretch;background:var(--white);color:var(--bg);border:3px solid var(--deep);border-radius:6px;overflow:hidden}
+.plate em{background:var(--blue);color:#fff;font:700 13px var(--b);font-style:normal;writing-mode:vertical-rl;transform:rotate(180deg);padding:6px 5px;text-align:center}
+.plate div{padding:6px 14px;flex:1}
+.price{font:400 30px var(--d);display:block;line-height:1.1}
+.plate small{display:block;font:600 12px var(--b);color:var(--deep)}
+.add{display:block;width:100%;margin-top:14px;background:var(--blue);border:0;color:#fff;padding:14px;font:700 16px var(--b);cursor:pointer;transition:background .2s}
+.add:hover,.add.done{background:var(--white);color:var(--deep)}
+
+/* carrello */
+.veil{position:fixed;inset:0;background:rgba(0,0,0,.65);opacity:0;pointer-events:none;transition:.3s;z-index:30}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(440px,100%);background:var(--navy);border-left:4px solid var(--blue);z-index:31;transform:translateX(105%);transition:transform .35s cubic-bezier(.2,.9,.2,1);display:flex;flex-direction:column;visibility:hidden}
+body.open .veil{opacity:1;pointer-events:auto}
+body.open .drawer{transform:none;visibility:visible}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:20px 22px}
+.dh h2{font-size:28px;margin:0;border:0;padding:0}
+.x{background:none;border:0;color:#fff;font-size:34px;cursor:pointer;line-height:1;padding:0 6px}
+.drawer .seg{margin:0 22px 14px;align-self:flex-start}
+.drawer .seg button{padding:10px 14px;font-size:14px}
+.items{flex:1;overflow:auto;padding:0 22px}
+.empty{color:var(--muted);padding:20px 0}
+.row{display:grid;grid-template-columns:1fr auto;gap:6px 12px;padding:16px 0;border-bottom:1px solid var(--line)}
+.qty{display:flex;align-items:center;gap:4px;margin-top:6px}
+.qty button{width:30px;height:30px;border:1px solid var(--line);background:none;color:#fff;cursor:pointer;font-size:17px}
+.qty button:hover{background:var(--blue)}
+.qty span{min-width:28px;text-align:center}
+.qty .rm{width:auto;border:0;text-decoration:underline;color:var(--muted);font-size:13px;margin-left:6px}
+.foot{padding:20px 22px;border-top:1px solid var(--line);background:var(--bg)}
+.foot label{font-size:13px;color:var(--muted);display:block;margin-bottom:4px}
+.foot input{width:100%;background:var(--navy);border:1px solid var(--line);color:#fff;padding:12px;font:16px var(--b);margin-bottom:14px}
+.total{display:flex;justify-content:space-between;font:400 26px var(--d);margin-bottom:14px}
+.foot .btn{width:100%;clip-path:none}
+.msg{font-size:14px;margin-top:10px;color:#fff;min-height:22px}.msg.err{color:#ffb4a8}
+footer{padding:40px 0;border-top:3px solid var(--blue);color:var(--muted);font-size:14px;text-align:center}
+
+@media(max-width:820px){.hero .wrap,.demo{grid-template-columns:1fr}.gauge{max-width:300px;order:-1}nav a{display:none}.btn.ghost{margin:12px 0 0}.hero::before,.hero::after{right:-10%}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important;transition:none!important}.rv{opacity:1;transform:none;pointer-events:auto}}
+</style>
+</head>
+<body>
+<div id="flash"></div>
+
+<header><div class="wrap">
+  <a class="logo" href="#top">L'<i>AGENZIA</i></a>
+  <nav><a href="#nos">NOS 3.0</a><a href="#acquisti">Acquisti</a>
+  <button class="cart-btn" id="openCart" aria-label="Apri il carrello">Carrello <b id="count">0</b></button></nav>
+</div></header>
+
+<main id="top">
+  <div class="hero">
+    <div class="speed" id="speed" aria-hidden="true"></div>
+    <div class="wrap">
+      <div>
+        <h1 class="motto" id="title" aria-label="Il futuro è tuo."><span class="w">Il futuro</span><br><span class="w blue">è tuo.</span></h1>
+        <p>Performance rework per FiveM: NOS 3.0, Antilag 2.0 e Launch Control 2.0. Più risposta, più controllo, più potenza.</p>
+        <a class="btn" href="#acquisti">Vai agli acquisti</a><a class="btn ghost" href="#nos">Come funziona</a>
+      </div>
+      <div class="gauge" aria-hidden="true">
+        <svg viewBox="0 0 400 400" id="tach">
+          <circle cx="200" cy="200" r="190" fill="#050f38" stroke="#1f4fff" stroke-width="6"/>
+          <circle cx="200" cy="200" r="172" fill="none" stroke="#f2f5ff" stroke-width="2" opacity=".35"/>
+          <g id="ticks"></g>
+          <path d="M310 310 A150 150 0 0 0 346 200" fill="none" stroke="#3d6bff" stroke-width="12" opacity="0"/>
+          <g id="needle" style="transform-origin:200px 200px"><polygon points="195,205 205,205 200,52" fill="#f2f5ff"/></g>
+          <circle cx="200" cy="200" r="18" fill="#1f4fff" stroke="#f2f5ff" stroke-width="3"/>
+          <text x="200" y="285" text-anchor="middle" fill="#f2f5ff" font-family="Russo One,Arial Black,sans-serif" font-style="italic" font-size="46" id="rpm">0</text>
+          <text x="200" y="312" text-anchor="middle" fill="#8e9fd0" font-family="Titillium Web,Arial,sans-serif" font-size="15">giri/min x 1000</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <div class="flag" aria-hidden="true"></div>
+  <div class="marquee" aria-hidden="true"><div id="mq"></div></div>
+
+  <section id="nos"><div class="wrap"><div class="demo">
+    <div class="rv">
+      <h2>Tecnologia. Potenza. Precisione.</h2>
+      <p class="sub">Il sistema NOS è una delle tecnologie più iconiche delle elaborazioni motoristiche. La terza versione cambia ancora le regole di gare su strada e fughe.</p>
+      <ul class="feat">
+        <li>Iniezione di protossido di azoto (N₂O)</li>
+        <li>Getto di fiamme con botto in apertura e chiusura, attivabile da un pulsante che installiamo noi</li>
+        <li>Uso continuo massimo di 5 secondi, poi la bombola riprende pressione</li>
+        <li>Nuovo Nitrous Purge System: elettrovalvola di spurgo che rilascia N₂O prima dell'iniezione</li>
+        <li>Dashboard attiva che mostra l'N₂O rimasto nella bombola</li>
+      </ul>
+    </div>
+    <div class="dash rv" id="panel">
+      <small>Prova la dashboard: tieni premuto il pulsante</small>
+      <div class="big" id="pct">100%</div>
+      <div class="lvl"><i id="lvl"></i></div>
+      <small id="state">Bombola in pressione</small>
+      <button class="fire" id="fire" type="button">Tieni premuto per iniettare</button>
+    </div>
+  </div></div></section>
+
+  <section id="acquisti"><div class="wrap">
+    <h2 class="rv">Acquisti</h2>
+    <p class="sub rv">Scegli come pagare: i prezzi si aggiornano subito. Installiamo noi su qualsiasi veicolo.</p>
+    <div class="seg rv" role="group" aria-label="Tipo di pagamento">
+      <button type="button" data-mode="t" aria-pressed="true">Soldi rintracciabili</button>
+      <button type="button" data-mode="n" aria-pressed="false">Soldi non rintracciabili</button>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div></section>
+</main>
+<footer>L'Agenzia · Il futuro è tuo. Sito di fantasia per roleplay su FiveM: nessun pagamento reale.</footer>
+
+<div class="veil" id="veil"></div>
+<aside class="drawer" id="drawer" aria-label="Carrello" aria-hidden="true">
+  <div class="dh"><h2>Carrello</h2><button class="x" id="closeCart" type="button" aria-label="Chiudi il carrello">×</button></div>
+  <div class="seg" role="group" aria-label="Tipo di pagamento">
+    <button type="button" data-mode="t" aria-pressed="true">Rintracciabili</button>
+    <button type="button" data-mode="n" aria-pressed="false">Non rintracciabili</button>
+  </div>
+  <div class="items" id="items"></div>
+  <div class="foot">
+    <label for="disc">Nome Discord / ID Discord</label>
+    <input id="disc" placeholder="es. marco_rossi oppure 123456789012345678" autocomplete="off">
+    <div class="total"><span>Totale</span><span id="total">$0</span></div>
+    <button class="btn" id="checkout" type="button">Copia l'ordine</button>
+    <div class="msg" id="msg" role="status"></div>
+  </div>
+</aside>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const P=[
+ {id:'nos',name:'NOS 3.0',badge:'Terza versione',desc:'Iniezione di N₂O con fiamme e botto, spurgo e dashboard integrata.',f:['Getto di fiamme in apertura e chiusura','Max 5 secondi continui','Nitrous Purge System','Dashboard livello N₂O'],t:15000,n:25000},
+ {id:'al',name:'Antilag 2.0',badge:'Più risposta',desc:'Il turbo torna a spingere senza lunghe attese.',f:['Risposta del turbo più immediata','Meno attesa quando riaccelleri','Personalizzabile: suono, colore, fiammata','Durata dello scoppiettio e giri di attivazione'],t:70000,n:135000},
+ {id:'lc',name:'Launch Control 2.0',badge:'Più controllo',desc:'Partenze da fermo più precise e costanti.',f:['Partenze più precise e regolari','Migliore gestione dell\'accelerazione iniziale','Maggiore controllo allo scatto'],t:30000,n:50000},
+ {id:'bd',name:'Bundle Performance',badge:'Il massimo, insieme',desc:'Antilag 2.0 e Launch Control 2.0 lavorano insieme e si potenziano a vicenda.',f:['Antilag 2.0 incluso','Launch Control 2.0 incluso','Funzionamento simultaneo','Prestazioni amplificate'],t:90000,n:170000,hot:1}
+];
+const fmt=n=>'$'+Math.round(n).toLocaleString('it-IT');
+let cart={},mode='t';
+try{cart=JSON.parse(localStorage.getItem('ag-cart')||'{}');mode=localStorage.getItem('ag-mode')||'t'}catch(e){}
+const save=()=>{try{localStorage.setItem('ag-cart',JSON.stringify(cart));localStorage.setItem('ag-mode',mode)}catch(e){}};
+
+/* titolo: lettere che partono come in griglia */
+$$('#title .w').forEach((w,wi)=>{const t=w.textContent;w.textContent='';[...t].forEach((c,i)=>{const s=document.createElement('span');s.className='l';s.textContent=c===' '?'\u00a0':c;s.style.animationDelay=(.15+wi*.45+i*.05)+'s';w.appendChild(s)})});
+$('#mq').innerHTML=Array(2).fill(['IL FUTURO È TUO','NOS 3.0','ANTILAG 2.0','LAUNCH CONTROL 2.0','PERFORMANCE REWORK'].map(x=>`<span>${x}</span>`).join('<span>///</span>')+'<span>///</span>').join('');
+/* linee di velocità */
+$('#speed').innerHTML=Array.from({length:14},()=>`<i style="top:${Math.random()*100}%;animation-duration:${.8+Math.random()*1.6}s;animation-delay:${-Math.random()*2}s;width:${15+Math.random()*25}%"></i>`).join('');
+
+/* contagiri: tacche + sali di giri in loop */
+(function(){
+  let h='';
+  for(let i=0;i<=9;i++){const a=(-135+i*30)*Math.PI/180,x1=200+Math.sin(a)*165,y1=200-Math.cos(a)*165,x2=200+Math.sin(a)*140,y2=200-Math.cos(a)*140,xt=200+Math.sin(a)*118,yt=200-Math.cos(a)*118;
+    h+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${i>=8?'#3d6bff':'#f2f5ff'}" stroke-width="${i>=8?6:4}"/><text x="${xt}" y="${yt+6}" text-anchor="middle" fill="${i>=8?'#3d6bff':'#f2f5ff'}" font-family="Russo One,Arial Black,sans-serif" font-size="20">${i}</text>`}
+  $('#ticks').innerHTML=h;
+  const n=$('#needle'),r=$('#rpm');let t0=performance.now();
+  if(RM){n.style.transform='rotate(75deg)';r.textContent='7.5';return}
+  (function f(t){const k=((t-t0)/1000)%5;let v;
+    if(k<2.2)v=1-Math.pow(1-k/2.2,3);else if(k<2.5)v=1-Math.sin((k-2.2)*25)*.02;else if(k<3.2)v=1-(k-2.5)/.7*.78;else v=.22;
+    const rpm=Math.max(.8,v*8.6);n.style.transform=`rotate(${-135+rpm/9*270}deg)`;r.textContent=rpm.toFixed(1);requestAnimationFrame(f)})(t0);
+})();
+
+/* negozio */
+$('#grid').innerHTML=P.map(p=>`<article class="card rv ${p.hot?'hot':''}">
+ <span class="badge">${p.badge}</span><h3>${p.name}</h3><p>${p.desc}</p>
+ <ul>${p.f.map(x=>`<li>${x}</li>`).join('')}</ul>
+ <div class="buy"><div class="plate"><em>$</em><div><span class="price" data-p="${p.id}">${fmt(p[mode])}</span><small></small></div></div>
+ <button class="add" type="button" data-id="${p.id}">Aggiungi al carrello</button></div></article>`).join('');
+
+function countTo(el,to){
+  const from=+el.dataset.v||0;el.dataset.v=to;
+  if(RM){el.textContent=fmt(to);return}
+  const t0=performance.now();
+  (function step(t){const k=Math.min(1,(t-t0)/600),e=1-Math.pow(1-k,3);el.textContent=fmt(from+(to-from)*e);if(k<1)requestAnimationFrame(step)})(t0);
+}
+function renderPrices(){$$('.price').forEach(el=>{const p=P.find(x=>x.id===el.dataset.p);el.parentElement.querySelector('small').textContent=mode==='t'?'Soldi rintracciabili':'Soldi non rintracciabili';countTo(el,p[mode])})}
+function renderCart(){
+  const ids=Object.keys(cart).filter(i=>cart[i]>0);let tot=0,n=0;
+  $('#items').innerHTML=ids.length?ids.map(i=>{const p=P.find(x=>x.id===i);tot+=p[mode]*cart[i];n+=cart[i];
+   return `<div class="row"><div><b>${p.name}</b><br><small style="color:var(--muted)">${mode==='t'?'Rintracciabili':'Non rintracciabili'}</small>
+   <div class="qty"><button type="button" data-d="-1" data-id="${i}" aria-label="Diminuisci">−</button><span>${cart[i]}</span><button type="button" data-d="1" data-id="${i}" aria-label="Aumenta">+</button><button type="button" class="rm" data-d="rm" data-id="${i}">Rimuovi</button></div></div><b>${fmt(p[mode]*cart[i])}</b></div>`}).join('')
+   :'<p class="empty">Il carrello è vuoto. Scegli un prodotto dagli Acquisti.</p>';
+  $('#total').textContent=fmt(tot);$('#count').textContent=n;
+}
+function setMode(m){mode=m;$$('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===m));save();renderPrices();renderCart()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-mode]');if(b)setMode(b.dataset.mode)});
+$('#grid').addEventListener('click',e=>{
+  const b=e.target.closest('.add');if(!b)return;
+  cart[b.dataset.id]=(cart[b.dataset.id]||0)+1;save();renderCart();
+  b.classList.add('done');b.textContent='Aggiunto';setTimeout(()=>{b.classList.remove('done');b.textContent='Aggiungi al carrello'},900);
+  const c=$('#openCart');c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump');
+});
+$('#items').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=b.dataset.id,d=b.dataset.d;
+  if(d==='rm')delete cart[i];else{cart[i]+=+d;if(cart[i]<1)delete cart[i]}save();renderCart()});
+const setOpen=o=>{document.body.classList.toggle('open',o);$('#drawer').setAttribute('aria-hidden',!o);if(o)setTimeout(()=>$('#closeCart').focus(),50);else $('#openCart').focus()};
+$('#openCart').onclick=()=>setOpen(true);$('#closeCart').onclick=$('#veil').onclick=()=>setOpen(false);
+addEventListener('keydown',e=>{if(e.key==='Escape')setOpen(false)});
+$('#checkout').onclick=async()=>{
+  const m=$('#msg'),dc=$('#disc').value.trim();m.className='msg';
+  const ids=Object.keys(cart);
+  if(!ids.length){m.className='msg err';m.textContent='Aggiungi almeno un prodotto al carrello.';return}
+  if(!dc){m.className='msg err';m.textContent='Inserisci il tuo nome Discord o il tuo ID Discord.';$('#disc').focus();return}
+  let tot=0;const L=ids.map(i=>{const p=P.find(x=>x.id===i);tot+=p[mode]*cart[i];return `- ${cart[i]}x ${p.name} (${fmt(p[mode]*cart[i])})`});
+  const txt=`Ordine L'Agenzia\nDiscord: ${dc}\nPagamento: ${mode==='t'?'soldi rintracciabili':'soldi non rintracciabili'}\n${L.join('\n')}\nTotale: ${fmt(tot)}`;
+  try{await navigator.clipboard.writeText(txt);m.textContent='Ordine copiato. Incollalo a un membro dell\'Agenzia per concordare il ritiro.'}
+  catch(e){m.textContent=txt.replace(/\n/g,' | ')}
+};
+
+/* reveal allo scroll */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+$$('.rv').forEach(el=>{if(el.classList.contains('card'))el.style.transitionDelay=($$('.card').indexOf(el)*.1)+'s';io.observe(el)});
+
+/* demo NOS: 5 secondi di iniezione, poi la bombola si ricarica */
+let lvl=100,firing=false,locked=false;
+const fire=$('#fire'),panel=$('#panel'),flash=$('#flash');
+function pulse(o){flash.style.transition='none';flash.style.opacity=o;requestAnimationFrame(()=>requestAnimationFrame(()=>{flash.style.transition='opacity .6s';flash.style.opacity=0}))}
+function start(){if(locked||lvl<=0||firing)return;firing=true;fire.classList.add('on');panel.classList.add('shake');pulse(.7);$('#state').textContent='Iniezione in corso'}
+function stop(){if(!firing)return;firing=false;fire.classList.remove('on');panel.classList.remove('shake');pulse(.5);$('#state').textContent=lvl<=0?'Bombola scarica: riprende pressione':'Bombola in pressione'}
+fire.addEventListener('pointerdown',e=>{e.preventDefault();start()});
+['pointerup','pointerleave','pointercancel'].forEach(ev=>fire.addEventListener(ev,stop));
+fire.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();start()}});
+fire.addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter')stop()});
+let last=performance.now();
+(function tick(t){const dt=(t-last)/1000;last=t;
+  if(firing){lvl=Math.max(0,lvl-dt*20);if(lvl<=0){stop();locked=true;fire.textContent='Pressione in ricarica…'}}
+  else if(lvl<100){lvl=Math.min(100,lvl+dt*12);if(lvl>=100&&locked){locked=false;fire.textContent='Tieni premuto per iniettare';$('#state').textContent='Bombola in pressione'}}
+  $('#pct').textContent=Math.round(lvl)+'%';$('#lvl').style.transform=`scaleX(${lvl/100})`;requestAnimationFrame(tick)})(last);
+
+setMode(mode);
+</script>
+</body>
+</html>
